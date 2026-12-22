@@ -162,11 +162,10 @@ This project uses the **Google Gemini API** at runtime for requirement extractio
 
 ## Team
 
-| Member | Role | Contribution |
+| Member | Role | Responsibilities |
 |---|---|---|
-| H.YAGNAPAL (lead) | Product & UX | Problem research, checklists, UI flow, sample requests, submissions |
-| G. LIKHITH SAI | Frontend | Three-panel review UI, trace highlighting, editing, export |
-| K.PRASANNA KUMAR | Backend / AI pipeline | Gemini integration, quote verifier, gap checker, reply merge, fallback |
-| J.SACHIN | Quality & DevOps | Tests, golden-set evaluation, question ranking, deployment, docs |
+| H.YAGNAPAL (team lead) | Product & UX lead | Request corpus and sample requests, project-type checklists, screen design, question wording guidelines, submissions and the demo |
+| G. LIKHITH SAI | Frontend engineer | Three-pane review UI, brief editor, two-way trace highlighting (①), copy/export, accessibility |
+| K.PRASANNA KUMAR | AI & pipeline engineer | Extraction prompts and output format, quote verifier, paraphrase check, gap checker, client-reply merge (②), provider adapter and fallback mode |
+| J.SACHIN | Quality, evaluation & DevOps | Golden-set labelling and evaluation script, question ranker (③), unit and integration tests, Vercel deployment, README and architecture docs |
 
-*(Update this table so it reflects what each member actually did. Judges may ask.)*
