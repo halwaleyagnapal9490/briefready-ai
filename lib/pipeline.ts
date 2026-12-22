@@ -79,8 +79,10 @@ export async function analyze(text: string, chosenType: ProjectType | "auto" = "
   // Show the original wording, not the masked one.
   for (const it of v.items) if (it.span) it.quote = original.slice(it.span.start, it.span.end);
 
-  // Stage E: gap check.
-  const items = gapCheck(v.items, projectType);
+  // Stage E: gap check. First, a decision the model skipped but the client
+  // described vaguely ("quickly", "modern", "affordable") is Unclear, not Missing.
+  const withVague = addVagueEvidence(v.items, masked, original, projectType);
+  const items = gapCheck(withVague, projectType);
 
   // Vague terms: in AI mode hide those inside a Confirmed item's quote (the model judged them fine in context).
   const confirmedSpans = items.filter((i) => i.status === "confirmed" && i.span).map((i) => i.span!);
@@ -104,6 +106,35 @@ export async function analyze(text: string, chosenType: ProjectType | "auto" = "
   };
   brief.questions = rankQuestions(brief, modelQuestions);
   return brief;
+}
+
+/**
+ * Deterministic safety net: if no verified item covers a checklist field but the
+ * request contains a vague word for it (e.g. "quickly" for the deadline), add an
+ * Unclear item quoting that word. The client said *something*, so the gap is a
+ * clarification, not a missing decision.
+ */
+export function addVagueEvidence(items: BriefItem[], masked: string, original: string, type: ProjectType): BriefItem[] {
+  const fields = new Set(getChecklist(type).fields.map((f) => f.id));
+  const covered = new Set(items.map((i) => i.fieldId));
+  const out = [...items];
+  for (const t of findVagueTerms(masked)) {
+    const field = t.fieldHint;
+    if (!field || !fields.has(field) || covered.has(field) || field === "features") continue;
+    covered.add(field);
+    out.push({
+      id: uid(),
+      fieldId: field,
+      label: getChecklist(type).fields.find((f) => f.id === field)!.label,
+      value: "To be confirmed",
+      status: "unclear",
+      quote: original.slice(t.start, t.end),
+      span: { start: t.start, end: t.end },
+      source: "request",
+      reason: t.why,
+    });
+  }
+  return out;
 }
 
 /**
