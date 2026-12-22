@@ -32,7 +32,7 @@ Paste a project request exactly as a client sent it, for example *"We need a mod
 | Criterion | Evidence in this project |
 |---|---|
 | **Core workflow runs end to end** (30) | Paste → analyse → three-panel review → edit → copy questions → paste reply → updated brief → export. Works on desktop and mobile. Three one-click samples. If the AI is unavailable, a **rules-only mode** still produces a verified brief, so the workflow never breaks. |
-| **Technical depth and reliability** (25) | Six-stage pipeline (below). Schema-validated AI output (Zod), a deterministic quote verifier with exact and fuzzy matching, a paraphrase check, checklist-based gap detection, timeout + retry + fallback, rate limiting, PII masking. **21 automated tests**, including one where a fake model invents a requirement and the verifier rejects it. |
+| **Technical depth and reliability** (25) | Six-stage pipeline (below). Schema-validated AI output (Zod), a deterministic quote verifier with exact and fuzzy matching, a paraphrase check, checklist-based gap detection, timeout + retry + fallback, rate limiting, PII masking. **22 automated tests**, including one where a fake model invents a requirement and the verifier rejects it. |
 | **Progress against the plan** (20) | Everything in the Round 1 plan's core feature list is built (see the table below), plus all three named improvements. |
 | **The three improvements we named** (15) | ① Two-way trace highlighting ② Client-reply merge with change log ③ Questions ranked by blocking impact, with friendly/formal tone. All are working. |
 | **Usability so far** (10) | No sign-up. One-click examples. Clear status labels with icons and text (not colour alone). Keyboard accessible. Copy-ready output. Session saved in the browser. |
@@ -76,7 +76,7 @@ Browser (Next.js client)                 Server route  /api/analyze   (and /api/
 | File | Responsibility |
 |---|---|
 | `lib/pipeline.ts` | Orchestrates the stages for `analyze()` and `mergeReply()` |
-| `lib/gemini.ts` | Gemini REST client: structured JSON output, timeout, retry, typed errors |
+| `lib/gemini.ts` | Gemini REST client: structured JSON output, timeout, retry, automatic fallback across Gemini models when one is overloaded |
 | `lib/verify.ts` | **The gate.** Quote verification, paraphrase check, vague-wording downgrade |
 | `lib/text.ts` | Offset-preserving normalisation, exact + fuzzy quote matching |
 | `lib/checklists.ts` | Decision checklists for 5 project types, with impact weights |
@@ -113,7 +113,7 @@ Results in **rules-only mode** (no API key):
 
 Run it again with `GEMINI_API_KEY` set to measure the AI pipeline. *Caveat: the set is small and was labelled by the team. We will grow it with real anonymised requests in Round 3.*
 
-`npm test` runs 21 unit and integration tests (Vitest), covering quote matching, the verifier, rules-only mode, negation handling, PII masking, a hallucinating-model scenario and the model-failure fallback.
+`npm test` runs 22 unit and integration tests (Vitest), covering quote matching, the verifier, rules-only mode, negation handling, PII masking, a hallucinating-model scenario and the model-failure fallback.
 
 ---
 
