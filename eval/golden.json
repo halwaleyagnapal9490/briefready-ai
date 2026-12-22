@@ -1,0 +1,50 @@
+[
+  {
+    "id": "bakery",
+    "text": "Hi! We're a small bakery in Pune called Sweet Crumbs. We need a modern website quickly so customers can see our menu and order cakes. Budget around ₹25k. Can you do it?",
+    "type": "website",
+    "stated": ["deliverable", "budget", "features"],
+    "vague": ["deadline", "style", "transactions"],
+    "notStated": ["pages", "content", "self_editing", "domain_hosting", "done", "revisions"]
+  },
+  {
+    "id": "gym",
+    "text": "Looking for someone to build an app for my gym, kind of like a simple fitness app where members can see workout plans and track progress. Should work on Android. Need it ASAP, budget is flexible. Also an admin panel so trainers can add plans.",
+    "type": "mobile_app",
+    "stated": ["deliverable", "platforms", "admin", "features"],
+    "vague": ["deadline"],
+    "notStated": ["accounts", "transactions", "content", "publishing", "done", "maintenance"]
+  },
+  {
+    "id": "brand",
+    "text": "We're opening a café next month and need a logo and some branding stuff. Something clean and premium, like Blue Tokai. Please send a few options. Need PNG and SVG files.",
+    "type": "design",
+    "stated": ["design_items", "formats"],
+    "vague": ["style", "concepts", "deadline"],
+    "notStated": ["existing_brand", "budget", "revisions", "done"]
+  },
+  {
+    "id": "portfolio",
+    "text": "Need a 4 page portfolio website for my photography: Home, Gallery, About and Contact. I'll provide all the photos and text. Deadline is 10 February. My budget is Rs 15000. Please include 2 rounds of revisions.",
+    "type": "website",
+    "stated": ["deliverable", "pages", "content", "deadline", "budget", "revisions", "features"],
+    "vague": [],
+    "notStated": ["transactions", "self_editing", "domain_hosting", "done"]
+  },
+  {
+    "id": "instagram",
+    "text": "Hey, can you handle Instagram for our clothing brand? We need 12 posts per month, something trendy. Budget is affordable range. Start soon.",
+    "type": "marketing",
+    "stated": ["channels", "quantity", "duration"],
+    "vague": ["style", "budget", "deadline"],
+    "notStated": ["content", "approval", "metrics"]
+  },
+  {
+    "id": "school",
+    "text": "Our school wants an app like WhatsApp for parents and teachers, with login, notifications and homework updates. Both Android and iOS. We will share the school logo. Please make it secure and user-friendly.",
+    "type": "mobile_app",
+    "stated": ["deliverable", "platforms", "accounts", "features", "content"],
+    "vague": [],
+    "notStated": ["admin", "transactions", "publishing", "deadline", "budget", "done", "maintenance"]
+  }
+]
