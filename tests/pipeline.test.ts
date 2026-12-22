@@ -59,6 +59,22 @@ describe("AI mode with a model that hallucinates", () => {
   });
 });
 
+describe("model fallback", () => {
+  it("moves to the next Gemini model when one is overloaded (503)", async () => {
+    process.env.GEMINI_API_KEY = "test";
+    const ok = { projectType: "website", items: [{ fieldId: "deliverable", label: "Deliverable", value: "Website", status: "confirmed", quote: "website" }], questions: [] };
+    const calls: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      calls.push(url);
+      if (url.includes("gemini-flash-latest")) return new Response('{"error":{"code":503,"message":"high demand"}}', { status: 503 });
+      return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(ok) }] } }] }), { status: 200 });
+    }));
+    const b = await analyze(bakery.text);
+    expect(b.mode).toBe("ai");
+    expect(calls.some((u) => u.includes("gemini-2.5-flash"))).toBe(true);
+  });
+});
+
 describe("privacy", () => {
   it("masks emails and phone numbers without changing length", () => {
     const t = "Mail me at raj@example.com or call +91 98765 43210 today";
